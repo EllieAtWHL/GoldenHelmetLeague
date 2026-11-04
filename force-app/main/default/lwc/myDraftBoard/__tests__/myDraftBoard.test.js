@@ -3,6 +3,7 @@ import { refreshApex } from "@salesforce/apex";
 import { subscribe, unsubscribe } from "lightning/empApi";
 import MyDraftBoard from "c/myDraftBoard";
 import getDraftSettings from "@salesforce/apex/LeagueSetup.getDraftSettings";
+import isAuctionDraftEnabled from "@salesforce/apex/FeatureFlags.isAuctionDraftEnabled";
 import getAllPlayers from "@salesforce/apex/ManageMyDraftBoard.getAllPlayers";
 import getMyDraftedPlayers from "@salesforce/apex/ManageMyDraftBoard.getMyDraftedPlayers";
 import updatePlayerNotes from "@salesforce/apex/ManageMyDraftBoard.updatePlayerNotes";
@@ -162,10 +163,12 @@ describe("c-my-draft-board", () => {
 
   async function createMyDraftBoard(
     draftSettings = SNAKE_SETTINGS,
-    allPlayers = ALL_PLAYERS
+    allPlayers = ALL_PLAYERS,
+    auctionDraftEnabled = true
   ) {
     const element = createElement("c-my-draft-board", { is: MyDraftBoard });
     document.body.appendChild(element);
+    isAuctionDraftEnabled.emit(auctionDraftEnabled);
     getDraftSettings.emit(draftSettings);
     getAllPlayers.emit([...allPlayers]);
     getMyDraftedPlayers.emit([...MY_TEAM_PLAYERS]);
@@ -451,5 +454,33 @@ describe("c-my-draft-board", () => {
     await flushPromises();
 
     expect(refreshApex).toHaveBeenCalledTimes(1);
+  });
+
+  describe("with the auction draft feature flag off", () => {
+    function createFlagOffAuctionBoard() {
+      return createMyDraftBoard(AUCTION_SETTINGS, ALL_PLAYERS, false);
+    }
+
+    it("falls back to rank-based value labels for an auction draft", async () => {
+      const element = await createFlagOffAuctionBoard();
+
+      const alpha = cardsFor(element).find((card) => card.player.Id === "p1");
+      expect(alpha.valueLabel).toBe("Rank 5");
+    });
+
+    it("hides the budget summary for an auction draft", async () => {
+      const element = await createFlagOffAuctionBoard();
+
+      expect(element.shadowRoot.querySelector(".budget-summary")).toBeNull();
+    });
+
+    it("hides the Potential Nominations tab for an auction draft", async () => {
+      const element = await createFlagOffAuctionBoard();
+
+      const tabLabels = Array.from(
+        element.shadowRoot.querySelectorAll("lightning-tab")
+      ).map((tab) => tab.label);
+      expect(tabLabels).not.toContain("Potential Nominations");
+    });
   });
 });

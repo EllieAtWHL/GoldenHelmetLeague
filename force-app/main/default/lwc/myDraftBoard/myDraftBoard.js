@@ -4,6 +4,7 @@ import { subscribe, unsubscribe, onError } from "lightning/empApi";
 import { loadStyle } from "lightning/platformResourceLoader";
 import { showToast } from "c/toastUtility";
 import getDraftSettings from "@salesforce/apex/LeagueSetup.getDraftSettings";
+import isAuctionDraftEnabled from "@salesforce/apex/FeatureFlags.isAuctionDraftEnabled";
 import getAllPlayers from "@salesforce/apex/ManageMyDraftBoard.getAllPlayers";
 import getMyDraftedPlayers from "@salesforce/apex/ManageMyDraftBoard.getMyDraftedPlayers";
 import updatePlayerNotes from "@salesforce/apex/ManageMyDraftBoard.updatePlayerNotes";
@@ -18,6 +19,7 @@ const PLAYER_NEWS_UPDATED_CHANNEL = "/event/Player_News_Updated__e";
 
 export default class MyDraftBoard extends LightningElement {
   draftSettings;
+  auctionDraftEnabled = false;
   allPlayers;
   myDraftedPlayers;
   teams;
@@ -42,6 +44,11 @@ export default class MyDraftBoard extends LightningElement {
     if (result.data) {
       this.draftSettings = result.data;
     }
+  }
+
+  @wire(isAuctionDraftEnabled)
+  wiredAuctionDraftEnabled({ data }) {
+    this.auctionDraftEnabled = data === true;
   }
 
   @wire(getAllPlayers)
@@ -190,8 +197,17 @@ export default class MyDraftBoard extends LightningElement {
       });
   }
 
+  // Snake-style ranks and tiers are also the fallback when the league is
+  // set to auction but the auction draft feature flag (GHL-44) is off for
+  // this user - so every auction-only view below keys off isSnake.
   get isSnake() {
-    return this.draftSettings?.Draft_Type__c === "snake";
+    return !this.isAuction;
+  }
+
+  get isAuction() {
+    return (
+      this.draftSettings?.Draft_Type__c !== "snake" && this.auctionDraftEnabled
+    );
   }
 
   get valueField() {

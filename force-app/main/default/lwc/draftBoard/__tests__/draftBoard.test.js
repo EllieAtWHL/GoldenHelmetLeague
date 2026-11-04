@@ -3,11 +3,12 @@ import DraftBoard from "c/draftBoard";
 
 const TEAMS = [{ Id: "team1" }, { Id: "team2" }];
 
-function createDraftBoard(draftType) {
+function createDraftBoard(draftType, auctionDraftEnabled = true) {
   const element = createElement("c-draft-board", { is: DraftBoard });
   element.teams = TEAMS;
   element.draft = {
     draftType,
+    auctionDraftEnabled,
     auctionBudget: 200,
     rounds: [
       {
@@ -76,5 +77,22 @@ describe("c-draft-board", () => {
 
     expect(element.shadowRoot.querySelector("c-auction-board")).toBeNull();
     expect(element.shadowRoot.querySelector("c-snake-board")).toBeNull();
+  });
+
+  it("shows an unavailable message instead of the auction board when the feature flag is off", () => {
+    const element = createDraftBoard("auction", false);
+
+    expect(element.shadowRoot.querySelector("c-auction-board")).toBeNull();
+    expect(element.shadowRoot.querySelector("c-snake-board")).toBeNull();
+    expect(
+      element.shadowRoot.querySelector(".auction-unavailable")
+    ).not.toBeNull();
+  });
+
+  it("still renders the snake board when the auction feature flag is off", () => {
+    const element = createDraftBoard("snake", false);
+
+    expect(element.shadowRoot.querySelector("c-snake-board")).not.toBeNull();
+    expect(element.shadowRoot.querySelector(".auction-unavailable")).toBeNull();
   });
 });

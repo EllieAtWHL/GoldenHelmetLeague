@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auction_Draft_Enabled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >Gates the auction draft type: choosing it in Draft Settings, recording auction picks, and the auction board/commissioner/My Draft Board views. See GHL-44.</description>
+    <inlineHelpText
+  >Tick on a user record to pilot auction drafts for that user, or on the Org Default to enable them for everyone.</inlineHelpText>
+    <label>Auction Draft Enabled</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -53,6 +53,36 @@ First, create a Connected App, then populate the custom settings as below:
 - Grant Type
   This should always be set to: `password`
 
+#### Feature Flags
+
+`Feature Flags` is a **hierarchy** custom setting, read through `FeatureFlags.cls`. Salesforce resolves it for the running user in the order User → Profile → Org Default, and every flag is **off** if no record exists. So you can turn a feature on for one person before turning it on for everyone, without deploying anything.
+
+| Flag                  | Gates                                                                                                                                                                |
+| --------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Auction Draft Enabled | Choosing "Auction" in Draft Settings, recording auction picks (price and winner), and the auction views on the draft board, commissioner console and My Draft Board. |
+
+When the flag is off for a user, snake drafts work as normal. If the league is already set to auction, the draft board and commissioner console show "Auction drafts aren't enabled for you yet", and My Draft Board falls back to rank-based values. The server also rejects saving the auction draft type and submitting auction picks.
+
+**Pilot with one user.** In Setup → Custom Settings → Feature Flags → Manage, click the lower **New** button, which creates a user or profile record. Pick the user and tick Auction Draft Enabled. With the CLI:
+
+```
+sf data query --query "SELECT Id FROM User WHERE Username = '<username>'" --target-org <your-org-alias>
+sf data create record --sobject Feature_Flags__c --values "SetupOwnerId=<user-id> Auction_Draft_Enabled__c=true" --target-org <your-org-alias>
+```
+
+> The public draft board on the Experience site runs as the **site guest user**. That user resolves the flag too, so while you're piloting, add a record for the guest user as well. If you don't, the public board shows the "not enabled" message during an auction draft.
+
+**Enable for everyone.** Use the top **New/Edit** button (the default organization level) and tick Auction Draft Enabled. With the CLI:
+
+```
+sf org display --target-org <your-org-alias>   # the "Id" row is the Org Id
+sf data create record --sobject Feature_Flags__c --values "SetupOwnerId=<org-id> Auction_Draft_Enabled__c=true" --target-org <your-org-alias>
+```
+
+If an Org Default record already exists, use `sf data update record --sobject Feature_Flags__c --record-id <record-id> --values "Auction_Draft_Enabled__c=true"` instead.
+
+**Kill switch.** Untick the flag on the Org Default. User and profile records win over the Org Default, so also delete or untick any pilot records.
+
 ### Create Experience Site and build pages
 
 Digital Experiences -> Settings

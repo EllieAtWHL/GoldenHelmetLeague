@@ -2,6 +2,7 @@ import { createElement } from "lwc";
 import DraftSettings from "c/draftSettings";
 import getDraftSetup from "@salesforce/apex/LeagueSetup.getDraftSettings";
 import saveDraftSetup from "@salesforce/apex/LeagueSetup.saveDraftSettings";
+import isAuctionDraftEnabled from "@salesforce/apex/FeatureFlags.isAuctionDraftEnabled";
 
 const flushPromises = () => Promise.resolve().then(() => Promise.resolve());
 
@@ -49,9 +50,10 @@ describe("c-draft-settings", () => {
     jest.clearAllMocks();
   });
 
-  async function createDraftSettings(settings) {
+  async function createDraftSettings(settings, auctionDraftEnabled = true) {
     const element = createElement("c-draft-settings", { is: DraftSettings });
     document.body.appendChild(element);
+    isAuctionDraftEnabled.emit(auctionDraftEnabled);
     getDraftSetup.emit(settings);
     await flushPromises();
     return element;
@@ -144,5 +146,40 @@ describe("c-draft-settings", () => {
     )[0];
     expect(toastEvent.detail.variant).toBe("error");
     expect(toastEvent.detail.message).toBe("Save failed");
+  });
+
+  describe("with the auction draft feature flag off", () => {
+    it("only offers Snake as a draft type", async () => {
+      const element = await createDraftSettings(SNAKE_SETTINGS, false);
+
+      const draftTypeCombobox = findByName(
+        element,
+        "lightning-combobox",
+        "Draft_Type__c"
+      );
+      expect(draftTypeCombobox.options.map((option) => option.value)).toEqual([
+        "snake",
+      ]);
+    });
+
+    it("hides the budget field even if auction is already saved", async () => {
+      const element = await createDraftSettings(AUCTION_SETTINGS, false);
+
+      expect(findByLabel(element, "lightning-input", "Budget")).toBeUndefined();
+    });
+  });
+
+  it("offers Snake and Auction when the auction draft feature flag is on", async () => {
+    const element = await createDraftSettings(SNAKE_SETTINGS);
+
+    const draftTypeCombobox = findByName(
+      element,
+      "lightning-combobox",
+      "Draft_Type__c"
+    );
+    expect(draftTypeCombobox.options.map((option) => option.value)).toEqual([
+      "snake",
+      "auction",
+    ]);
   });
 });

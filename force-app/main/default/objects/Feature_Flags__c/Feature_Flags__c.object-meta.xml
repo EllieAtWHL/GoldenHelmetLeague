@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customSettingsType>Hierarchy</customSettingsType>
+    <description
+  >Feature flags, read via FeatureFlags.cls. Hierarchy resolves User, then Profile, then Org Default - so a user-level record pilots a feature for one person and the Org Default record rolls it out to everyone.</description>
+    <enableFeeds>false</enableFeeds>
+    <label>Feature Flags</label>
+    <visibility>Public</visibility>
+</CustomObject>

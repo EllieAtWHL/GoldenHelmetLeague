@@ -2,6 +2,7 @@ import { LightningElement, track, wire } from "lwc";
 import { showToast } from "c/toastUtility";
 import getDraftSetup from "@salesforce/apex/LeagueSetup.getDraftSettings";
 import saveDraftSetup from "@salesforce/apex/LeagueSetup.saveDraftSettings";
+import isAuctionDraftEnabled from "@salesforce/apex/FeatureFlags.isAuctionDraftEnabled";
 
 const SNAKE = "snake";
 const AUCTION = "auction";
@@ -18,6 +19,15 @@ export default class DraftSettings extends LightningElement {
   @track draftSettings;
   error;
   saving;
+  auctionDraftEnabled = false;
+
+  // Feature flag (GHL-44): Auction is only offered to users the
+  // Feature_Flags__c custom setting enables it for. LeagueSetup.saveDraftSettings
+  // enforces the same check server-side.
+  @wire(isAuctionDraftEnabled)
+  wiredAuctionDraftEnabled({ data }) {
+    this.auctionDraftEnabled = data === true;
+  }
 
   @wire(getDraftSetup)
   wiredDraftSettings(result) {
@@ -30,7 +40,9 @@ export default class DraftSettings extends LightningElement {
   }
 
   get draftTypeOptions() {
-    return DRAFT_TYPE_OPTIONS;
+    return this.auctionDraftEnabled
+      ? DRAFT_TYPE_OPTIONS
+      : DRAFT_TYPE_OPTIONS.filter((option) => option.value !== AUCTION);
   }
 
   get rankingOptions() {
@@ -38,7 +50,9 @@ export default class DraftSettings extends LightningElement {
   }
 
   get isAuction() {
-    return this.draftSettings.Draft_Type__c === AUCTION;
+    return (
+      this.auctionDraftEnabled && this.draftSettings.Draft_Type__c === AUCTION
+    );
   }
 
   get isSnake() {
