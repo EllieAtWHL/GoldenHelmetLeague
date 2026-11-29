@@ -17,7 +17,7 @@
  * team that WAS processed updated correctly) rather than on whether
  * chaining itself succeeded, which this test run can't control.
  */
-@IsTest
+@IsTest(testFor='ApexClass:PlayerNewsQueueable, ApexClass:PlayerNewsService')
 public class PlayerNewsQueueableTest {
   private static final Map<String, String> DISPLAY_NAME_BY_ATHLETE_ID = new Map<String, String>{
     '3139477' => 'Patrick Mahomes',

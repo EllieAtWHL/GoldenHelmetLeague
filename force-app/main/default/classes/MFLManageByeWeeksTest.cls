@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:MFLManageByeWeeks, ApexClass:MFLRetrieveData')
 public class MFLManageByeWeeksTest {
   private class ByeWeekCalloutMock implements HttpCalloutMock {
     public HttpResponse respond(HttpRequest req) {

@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(critical=true)
 public class AuraExceptionHelperTest {
   @IsTest
   static void logAndBuild_WithCause_ReturnsExceptionWithClientMessage() {

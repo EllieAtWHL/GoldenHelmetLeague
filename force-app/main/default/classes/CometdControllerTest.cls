@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:CometdController, ApexClass:ManageGuestUser')
 public with sharing class CometdControllerTest {
   static final String STORED_SESSION_ID = 'testSessionId';
   static final String GUEST_USER_FIRST_NAME = 'Golden Helmet Draft';
