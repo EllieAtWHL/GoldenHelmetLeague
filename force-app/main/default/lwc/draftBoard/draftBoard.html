@@ -9,4 +9,11 @@
     teams={teams}
     draft={draft}
   ></c-snake-board>
+
+  <p
+    lwc:elseif={isAuctionUnavailable}
+    class="slds-text-align_center slds-p-around_medium auction-unavailable"
+  >
+    Auction drafts aren't enabled for you yet.
+  </p>
 </template>

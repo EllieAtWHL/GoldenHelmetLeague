@@ -47,4 +47,19 @@ public with sharing class TestDataFactory {
     insert picks;
     //TODO: Make sure its different players and franchises
   }
+
+  /**
+   * Upserts a Feature_Flags__c record for setupOwnerId - an Org Id for the
+   * Org Default, a Profile Id, or a User Id for a pilot user.
+   */
+  public static void setAuctionDraftEnabled(Id setupOwnerId, Boolean enabled) {
+    // getValues, not getInstance: getInstance merges the hierarchy, so it
+    // can hand back another level's record and this would overwrite it.
+    Feature_Flags__c flags = Feature_Flags__c.getValues(setupOwnerId);
+    if (flags == null) {
+      flags = new Feature_Flags__c(SetupOwnerId = setupOwnerId);
+    }
+    flags.Auction_Draft_Enabled__c = enabled;
+    upsert flags;
+  }
 }

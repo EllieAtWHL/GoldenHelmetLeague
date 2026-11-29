@@ -33,6 +33,7 @@ const TEAMS = [
 function buildFreshDraft(draftType) {
   return {
     draftType,
+    auctionDraftEnabled: true,
     rounds: [
       {
         roundNumber: 1,
@@ -303,5 +304,38 @@ describe("c-draft-commisioner", () => {
     );
     expect(logEntries.length).toBe(1);
     expect(logEntries[0].textContent).toContain("Already Picked");
+  });
+
+  describe("with the auction draft feature flag off", () => {
+    function buildFlagOffDraft(draftType) {
+      const draft = buildInProgressDraft(draftType);
+      draft.auctionDraftEnabled = false;
+      return draft;
+    }
+
+    it("shows an unavailable message instead of the draft controls for an auction draft", async () => {
+      const element = await createDraftCommisioner(
+        "auction",
+        buildFlagOffDraft("auction")
+      );
+
+      expect(
+        element.shadowRoot.querySelector(".auction-unavailable")
+      ).not.toBeNull();
+      expect(findButtonByLabel(element, "Pick")).toBeUndefined();
+      expect(sendMessage).not.toHaveBeenCalled();
+    });
+
+    it("still runs a snake draft as normal", async () => {
+      const element = await createDraftCommisioner(
+        "snake",
+        buildFlagOffDraft("snake")
+      );
+
+      expect(
+        element.shadowRoot.querySelector(".auction-unavailable")
+      ).toBeNull();
+      expect(element.shadowRoot.textContent).toContain("Round 1 Pick 2");
+    });
   });
 });

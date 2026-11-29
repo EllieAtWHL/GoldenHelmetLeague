@@ -8,6 +8,8 @@ public class ManageDraft {
     public Integer numberOfRounds;
     @AuraEnabled
     public Decimal auctionBudget;
+    @AuraEnabled
+    public Boolean auctionDraftEnabled;
   }
   public class DraftRound {
     @AuraEnabled
@@ -73,6 +75,7 @@ public class ManageDraft {
       : 17; // TODO: Is there a better way to manage this?
     draft.numberOfRounds = roundCount;
     draft.auctionBudget = draftSettings.Auction_Budget__c;
+    draft.auctionDraftEnabled = FeatureFlags.isAuctionDraftEnabled();
 
     Map<Integer, Pick__c> picksMade = getPicks();
 
@@ -216,6 +219,13 @@ public class ManageDraft {
     recordsToUpsert.add(playerToUpdate);
 
     if (pickMade.Auction_Cost__c != null) {
+      if (!FeatureFlags.isAuctionDraftEnabled()) {
+        throw AuraExceptionHelper.logAndBuild(
+          'Auction pick rejected: Auction_Draft_Enabled__c is off for ' +
+          UserInfo.getUserName(),
+          'Auction drafts are not enabled for you yet.'
+        );
+      }
       Team_Owner__c teamBudget = [
         SELECT Id, Remaining_Budget__c
         FROM Team_Owner__c

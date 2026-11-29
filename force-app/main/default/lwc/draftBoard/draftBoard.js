@@ -11,8 +11,14 @@ export default class DraftBoard extends LightningElement {
     return this.draft?.draftType === SNAKE;
   }
 
+  // Feature flag (GHL-44): auctionDraftEnabled comes from
+  // ManageDraft.getDraft, resolved for the viewing user.
   get isAuction() {
-    return this.draft?.draftType === AUCTION;
+    return this.draft?.draftType === AUCTION && this.draft.auctionDraftEnabled;
+  }
+
+  get isAuctionUnavailable() {
+    return this.draft?.draftType === AUCTION && !this.draft.auctionDraftEnabled;
   }
 
   get countdownEnabled() {

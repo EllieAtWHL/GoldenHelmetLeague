@@ -52,7 +52,7 @@ export default class DraftCommisioner extends LightningElement {
     this.draftResult = result;
     if (result.data) {
       this.draft = this.createDraft(result.data);
-      if (this.draftStarted && this.currentPick) {
+      if (this.draftStarted && this.currentPick && !this.isAuctionUnavailable) {
         sendMessage({ message: this.message, cssClass: null, playerId: null });
       }
       this.loading = false;
@@ -81,8 +81,16 @@ export default class DraftCommisioner extends LightningElement {
     return this.draft.draftType === "snake";
   }
 
+  // Feature flag (GHL-44): auctionDraftEnabled comes from
+  // ManageDraft.getDraft, resolved for the viewing user.
   get isAuction() {
-    return this.draft.draftType === "auction";
+    return this.draft.draftType === "auction" && this.draft.auctionDraftEnabled;
+  }
+
+  get isAuctionUnavailable() {
+    return (
+      this.draft?.draftType === "auction" && !this.draft.auctionDraftEnabled
+    );
   }
 
   get currentRound() {

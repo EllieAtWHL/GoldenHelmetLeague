@@ -35,6 +35,17 @@ public with sharing class LeagueSetup {
   @AuraEnabled
   public static void saveDraftSettings(Draft_Settings__c settings) {
     Logger.setScenario('Saving Draft Settings');
+    // Checked outside the try so the catch below doesn't re-wrap it.
+    if (
+      settings.Draft_Type__c == 'auction' &&
+      !FeatureFlags.isAuctionDraftEnabled()
+    ) {
+      throw AuraExceptionHelper.logAndBuild(
+        'Auction draft type rejected: Auction_Draft_Enabled__c is off for ' +
+        UserInfo.getUserName(),
+        'Auction drafts are not enabled for you yet.'
+      );
+    }
     try {
       upsert settings;
     } catch (Exception e) {

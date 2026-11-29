@@ -1,4 +1,6 @@
-@IsTest(testFor='ApexClass:LeagueSetup')
+@IsTest(
+  testFor='ApexClass:LeagueSetup, ApexClass:FeatureFlags, ApexClass:TestDataFactory'
+)
 public class LeagueSetupTest {
   @isTest
   static void getSettings_WithExistingRecord() {
@@ -135,6 +137,45 @@ public class LeagueSetupTest {
       true,
       exceptionThrown,
       'An exception was not thrown as expected'
+    );
+  }
+
+  @isTest
+  static void saveDraftSettings_Auction_FlagOff_ThrowsError() {
+    Draft_Settings__c newDraftSettings = new Draft_Settings__c();
+    newDraftSettings.Draft_Type__c = 'auction';
+
+    Test.startTest();
+    try {
+      LeagueSetup.saveDraftSettings(newDraftSettings);
+      Assert.fail('Expected auction-not-enabled exception was not thrown');
+    } catch (AuraHandledException e) {
+      Assert.areEqual(
+        'Auction drafts are not enabled for you yet.',
+        e.getMessage()
+      );
+    }
+    Test.stopTest();
+
+    Assert.isNull(
+      Draft_Settings__c.getOrgDefaults().Draft_Type__c,
+      'Auction draft type should not have been saved'
+    );
+  }
+
+  @isTest
+  static void saveDraftSettings_Auction_FlagOn_Saves() {
+    TestDataFactory.setAuctionDraftEnabled(UserInfo.getUserId(), true);
+    Draft_Settings__c newDraftSettings = new Draft_Settings__c();
+    newDraftSettings.Draft_Type__c = 'auction';
+
+    Test.startTest();
+    LeagueSetup.saveDraftSettings(newDraftSettings);
+    Test.stopTest();
+
+    Assert.areEqual(
+      'auction',
+      Draft_Settings__c.getOrgDefaults().Draft_Type__c
     );
   }
 

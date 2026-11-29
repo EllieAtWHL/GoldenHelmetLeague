@@ -1,5 +1,5 @@
 @IsTest(
-  testFor='ApexClass:ManageDraft, ApexClass:LeagueSetup, ApexClass:MFLManageOwners, ApexClass:MFLRetrieveData, ApexClass:TestDataFactory'
+  testFor='ApexClass:ManageDraft, ApexClass:LeagueSetup, ApexClass:MFLManageOwners, ApexClass:MFLRetrieveData, ApexClass:FeatureFlags, ApexClass:TestDataFactory'
 )
 public with sharing class ManageDraftTest {
   @TestSetup
@@ -48,6 +48,18 @@ public with sharing class ManageDraftTest {
     Assert.areEqual('auction', draft.draftType);
     Assert.areEqual(17, draft.numberOfRounds);
     Assert.areEqual(17, draft.rounds.size());
+    Assert.isFalse(draft.auctionDraftEnabled);
+  }
+
+  @IsTest
+  static void getDraft_AuctionFlagOn_ExposesFlag() {
+    TestDataFactory.setAuctionDraftEnabled(UserInfo.getUserId(), true);
+
+    Test.startTest();
+    ManageDraft.Draft draft = ManageDraft.getDraft();
+    Test.stopTest();
+
+    Assert.isTrue(draft.auctionDraftEnabled);
   }
 
   @IsTest
@@ -131,6 +143,7 @@ public with sharing class ManageDraftTest {
     Draft_Settings__c settings = Draft_Settings__c.getOrgDefaults();
     settings.Auction_Budget__c = 100;
     update settings;
+    TestDataFactory.setAuctionDraftEnabled(UserInfo.getUserId(), true);
 
     Player__c player = TestDataFactory.createPlayers(1)[0];
     insert player;
@@ -157,6 +170,37 @@ public with sharing class ManageDraftTest {
     ];
     Assert.areEqual(player.Id, insertedPick.Player__c);
     Assert.areEqual(25, insertedPick.Auction_Cost__c);
+  }
+
+  @IsTest
+  static void makePick_AuctionPick_FlagOff_ThrowsError() {
+    Player__c player = TestDataFactory.createPlayers(1)[0];
+    insert player;
+    Team_Owner__c team = TestDataFactory.createFranchises(1)[0];
+    insert team;
+
+    Pick__c pickToMake = new Pick__c(
+      Player__c = player.Id,
+      Team_Owner__c = team.Id,
+      Round_Pick_Number__c = 1,
+      Overall_Pick_Number__c = 1,
+      Round__c = 1,
+      Auction_Cost__c = 25
+    );
+
+    Test.startTest();
+    try {
+      ManageDraft.makePick(pickToMake, 'Test Player');
+      Assert.fail('Expected auction-not-enabled exception was not thrown');
+    } catch (AuraHandledException e) {
+      Assert.areEqual(
+        'Auction drafts are not enabled for you yet.',
+        e.getMessage()
+      );
+    }
+    Test.stopTest();
+
+    Assert.areEqual(0, [SELECT COUNT() FROM Pick__c]);
   }
 
   @IsTest
