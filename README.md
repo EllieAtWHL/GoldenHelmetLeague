@@ -127,6 +127,8 @@ Allow CSP Trusted Sites
 
 Publish Site
 
+The **Open Board** button on the Fantasy League home page finds this site by itself, so there's no URL to configure. It opens the org's only live Experience site. If the org has more than one live site, set **Draft Site Name** in the Draft Settings custom setting (Setup -> Custom Settings -> Draft Settings -> Manage) to the site's name. Until a site is live, the button shows a message saying so instead of opening anything.
+
 ### Guest User Access
 
 Give access to:
