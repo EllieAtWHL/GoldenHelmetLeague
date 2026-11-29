@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auction_Draft_Enabled__c</fullName>
+    <description
+  >Mirrors the Feature_Flags__c.Auction_Draft_Enabled__c hierarchy setting for the user viewing the record, so Lightning record page visibility rules can hide auction fields when the flag is off. Not a security control: the auction fields are still reachable through reports and the API. See GHL-47.</description>
+    <formula>$Setup.Feature_Flags__c.Auction_Draft_Enabled__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText
+  >True when the auction draft feature flag is on for you. Set it in Setup → Custom Settings → Feature Flags.</inlineHelpText>
+    <label>Auction Draft Enabled</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

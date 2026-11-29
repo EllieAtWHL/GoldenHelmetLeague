@@ -123,6 +123,12 @@ First, create a Connected App, then populate the custom settings as below:
 
 When the flag is off for a user, snake drafts work as normal. If the league is already set to auction, the draft board and commissioner console show "Auction drafts aren't enabled for you yet", and My Draft Board falls back to rank-based values. The server also rejects saving the auction draft type and submitting auction picks.
 
+**Standard record pages and list views.** `Pick__c` and `Team_Owner__c` each have an `Auction Draft Enabled` checkbox formula field that mirrors the flag for whoever is viewing the record (`$Setup.Feature_Flags__c.Auction_Draft_Enabled__c`). Visibility rules on the Pick and Team Owner Lightning record pages use it to hide Auction Cost, Starting Budget, Total Spend and Remaining Budget when the flag is off. List view columns can't be conditional, so the Player "Undrafted" list view has no auction column, and "Undrafted (Auction)" is the same view with Predicted Auction Cost added. Note that:
+
+- The page layouts aren't gated. Layouts are assigned by profile, not by flag, and only appear where a Lightning record page isn't used (for example Salesforce Classic or some mobile views), so they still show the auction fields.
+- This hides fields on screen and isn't a security control. The auction data can still be reached through reports, the API and the "Undrafted (Auction)" list view. Use field-level security in a permission set to genuinely hide it.
+- Users need read access to the formula fields for the visibility rules to work. The Commissioner permission set and Admin profile grant it. Add it to any other permission set or profile that uses these record pages.
+
 **Pilot with one user.** In Setup → Custom Settings → Feature Flags → Manage, click the lower **New** button, which creates a user or profile record. Pick the user and tick Auction Draft Enabled. With the CLI:
 
 ```

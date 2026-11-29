@@ -16,6 +16,11 @@
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Pick__c.Auction_Draft_Enabled__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Pick__c.Overall_Pick_Number__c</field>
         <readable>true</readable>
@@ -158,6 +163,11 @@
     <fieldPermissions>
         <editable>true</editable>
         <field>Player__c.Tier_Rank__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Team_Owner__c.Auction_Draft_Enabled__c</field>
         <readable>true</readable>
     </fieldPermissions>
     <fieldPermissions>

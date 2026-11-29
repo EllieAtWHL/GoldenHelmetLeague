@@ -139,6 +139,14 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Auction_Cost__c</fieldItem>
                 <identifier>RecordAuction_Cost_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue
+            >{!Record.Auction_Draft_Enabled__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Undrafted_Auction</fullName>
+    <columns>NAME</columns>
+    <columns>MFL_Name__c</columns>
+    <columns>NFL_Team__c</columns>
+    <columns>Experts_Rank__c</columns>
+    <columns>ADP_Rank__c</columns>
+    <columns>FantasyPros_Rank__c</columns>
+    <columns>Predicted_Auction_Cost__c</columns>
+    <columns>Position__c</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Team_Owner__c</field>
+        <operation>equals</operation>
+    </filters>
+    <label>Undrafted (Auction)</label>
+</ListView>

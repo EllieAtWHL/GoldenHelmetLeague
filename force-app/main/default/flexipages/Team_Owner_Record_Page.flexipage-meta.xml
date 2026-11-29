@@ -85,6 +85,14 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Starting_Budget__c</fieldItem>
                 <identifier>RecordStarting_Budget_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue
+            >{!Record.Auction_Draft_Enabled__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -95,6 +103,14 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Total_Spend__c</fieldItem>
                 <identifier>RecordTotal_Spend_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue
+            >{!Record.Auction_Draft_Enabled__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <itemInstances>
@@ -105,6 +121,14 @@
                 </fieldInstanceProperties>
                 <fieldItem>Record.Remaining_Budget__c</fieldItem>
                 <identifier>RecordRemaining_Budget_cField</identifier>
+                <visibilityRule>
+                    <criteria>
+                        <leftValue
+            >{!Record.Auction_Draft_Enabled__c}</leftValue>
+                        <operator>EQUAL</operator>
+                        <rightValue>true</rightValue>
+                    </criteria>
+                </visibilityRule>
             </fieldInstance>
         </itemInstances>
         <name>Facet-eg0l1imbb6w</name>
