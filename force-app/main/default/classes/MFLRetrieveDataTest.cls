@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:MFLRetrieveData, ApexClass:HttpFormBuilder')
 public class MFLRetrieveDataTest {
   private class SuccessCalloutMock implements HttpCalloutMock {
     public HttpResponse respond(HttpRequest req) {

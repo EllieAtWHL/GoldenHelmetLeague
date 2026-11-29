@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:ESPNRetrieveData, ApexClass:MFLRetrieveData')
 public class ESPNRetrieveDataTest {
   private class SuccessCalloutMock implements HttpCalloutMock {
     public HttpResponse respond(HttpRequest req) {

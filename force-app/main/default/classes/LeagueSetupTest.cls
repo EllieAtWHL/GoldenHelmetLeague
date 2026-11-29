@@ -1,4 +1,4 @@
-@isTest
+@IsTest(testFor='ApexClass:LeagueSetup')
 public class LeagueSetupTest {
   @isTest
   static void getSettings_WithExistingRecord() {
