@@ -1,4 +1,4 @@
-@isTest
+@IsTest(testFor='ApexClass:ManageMyDraftBoard, ApexClass:TestDataFactory')
 public class ManageMyDraftBoardTest {
   // WITH USER_MODE throws when the running user lacks object/field access
   // to Player__c - Player__c access in this org is granted only via the

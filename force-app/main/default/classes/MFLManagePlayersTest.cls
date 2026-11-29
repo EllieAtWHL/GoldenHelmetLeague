@@ -1,4 +1,6 @@
-@IsTest
+@IsTest(
+  testFor='ApexClass:MFLManagePlayers, ApexClass:LeagueSetup, ApexClass:MFLManageByeWeeks, ApexClass:MFLRetrieveData, ApexClass:TestDataFactory'
+)
 public with sharing class MFLManagePlayersTest {
   private class MFLCalloutMock implements HttpCalloutMock {
     public HttpResponse respond(HttpRequest req) {

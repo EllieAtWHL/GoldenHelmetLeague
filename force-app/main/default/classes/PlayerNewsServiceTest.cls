@@ -1,4 +1,6 @@
-@IsTest
+@IsTest(
+  testFor='ApexClass:PlayerNewsService, ApexClass:ESPNRetrieveData, ApexClass:MFLManagePlayers, ApexClass:MFLRetrieveData, ApexClass:PlayerNewsQueueable'
+)
 public class PlayerNewsServiceTest {
   private static final String MFL_INJURIES_BODY =
     '{"injuries":{"injury":[' +

@@ -1,4 +1,6 @@
-@IsTest
+@IsTest(
+  testFor='ApexClass:MFLManageOwners, ApexClass:LeagueSetup, ApexClass:MFLRetrieveData, ApexClass:ManageDraft'
+)
 public class MFLManageOwnersTest {
   private class MFLCalloutMock implements HttpCalloutMock {
     public HttpResponse respond(HttpRequest req) {

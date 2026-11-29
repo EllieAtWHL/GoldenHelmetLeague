@@ -52,8 +52,10 @@ Tested version: **v4.19.5**
 Then deploy this repo (running its tests):
 
 ```sh
-sf project deploy start --source-dir force-app --test-level RunLocalTests --target-org <your-org-alias>
+sf project deploy start --source-dir force-app --test-level RunRelevantTests --target-org <your-org-alias>
 ```
+
+`RunRelevantTests` runs only the Apex tests relevant to what you're deploying, not every test in the repo, so deploys of small changes are much faster. Each test class says which classes it covers with `@IsTest(testFor='ApexClass:...')`. `AuraExceptionHelperTest` is marked `@IsTest(critical=true)`, so it runs on every deploy. This is a beta Salesforce feature: if it misbehaves, use `--test-level RunLocalTests` to run everything.
 
 The deploy grants the System Administrator profile access to the app's custom fields, so the tests can run straight away on a brand-new org. Assign the Commissioner permission set (below) to anyone else who needs access.
 

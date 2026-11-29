@@ -3,7 +3,7 @@
 # Sets up an org (brand new or existing) to run Golden Helmet League:
 #   1. Installs Nebula Logger (Unlocked Package, no namespace) if it isn't
 #      already installed
-#   2. Deploys force-app, running all local tests
+#   2. Deploys force-app, running the tests relevant to it (RunRelevantTests)
 #   3. Assigns the Commissioner permission set to the CLI's logged-in user,
 #      plus any extra usernames passed in
 #
@@ -13,6 +13,10 @@
 # Usage:
 #   scripts/setup-org.sh <org-alias> [username ...]
 #   npm run setup-org -- <org-alias> [username ...]
+#
+# RunRelevantTests is a beta Salesforce feature (GHL-46). To run every local
+# test instead, set TEST_LEVEL:
+#   TEST_LEVEL=RunLocalTests scripts/setup-org.sh <org-alias>
 
 set -euo pipefail
 
@@ -21,6 +25,7 @@ set -euo pipefail
 # the README's install links to match.
 NEBULA_PACKAGE_ID="04tg7000000IzRdAAK"
 NEBULA_PACKAGE_NAME="Nebula Logger - Unlocked Package"
+TEST_LEVEL="${TEST_LEVEL:-RunRelevantTests}"
 
 if [[ $# -lt 1 ]]; then
   echo "Usage: $0 <org-alias> [username ...]" >&2
@@ -52,10 +57,10 @@ else
     --target-org "$ORG"
 fi
 
-echo "==> [2/3] Deploying force-app to '$ORG' and running local tests..."
+echo "==> [2/3] Deploying force-app to '$ORG' ($TEST_LEVEL)..."
 sf project deploy start \
   --source-dir force-app \
-  --test-level RunLocalTests \
+  --test-level "$TEST_LEVEL" \
   --wait 60 \
   --target-org "$ORG"
 

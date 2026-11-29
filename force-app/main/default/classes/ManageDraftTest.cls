@@ -1,4 +1,6 @@
-@IsTest
+@IsTest(
+  testFor='ApexClass:ManageDraft, ApexClass:LeagueSetup, ApexClass:MFLManageOwners, ApexClass:MFLRetrieveData, ApexClass:TestDataFactory'
+)
 public with sharing class ManageDraftTest {
   @TestSetup
   static void makeData() {
