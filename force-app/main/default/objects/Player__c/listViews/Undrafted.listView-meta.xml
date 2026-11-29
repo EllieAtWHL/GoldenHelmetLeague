@@ -7,7 +7,6 @@
     <columns>Experts_Rank__c</columns>
     <columns>ADP_Rank__c</columns>
     <columns>FantasyPros_Rank__c</columns>
-    <columns>Predicted_Auction_Cost__c</columns>
     <columns>Position__c</columns>
     <filterScope>Everything</filterScope>
     <filters>
