@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:DraftSite')
 public class DraftSiteTest {
   private static final String DRAFT_LOGIN = 'https://ghl.my.site.com/draft/s/login';
   private static final String OTHER_LOGIN = 'https://ghl.my.site.com/other/s/login';
