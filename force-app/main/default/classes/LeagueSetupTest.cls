@@ -1,4 +1,6 @@
-@IsTest(testFor='ApexClass:LeagueSetup')
+@IsTest(
+  testFor='ApexClass:LeagueSetup, ApexClass:FeatureFlags, ApexClass:TestDataFactory'
+)
 public class LeagueSetupTest {
   @isTest
   static void getSettings_WithExistingRecord() {

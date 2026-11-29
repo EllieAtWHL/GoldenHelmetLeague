@@ -1,5 +1,5 @@
 @IsTest(
-  testFor='ApexClass:ManageDraft, ApexClass:LeagueSetup, ApexClass:MFLManageOwners, ApexClass:MFLRetrieveData, ApexClass:TestDataFactory'
+  testFor='ApexClass:ManageDraft, ApexClass:LeagueSetup, ApexClass:MFLManageOwners, ApexClass:MFLRetrieveData, ApexClass:FeatureFlags, ApexClass:TestDataFactory'
 )
 public with sharing class ManageDraftTest {
   @TestSetup

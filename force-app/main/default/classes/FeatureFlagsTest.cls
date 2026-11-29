@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:FeatureFlags, ApexClass:TestDataFactory')
 public class FeatureFlagsTest {
   @IsTest
   static void isAuctionDraftEnabled_NoRecords_IsOff() {
