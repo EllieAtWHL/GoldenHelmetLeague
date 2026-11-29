@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Draft_Site_Name__c</fullName>
+    <description
+  >Name of the Experience site that hosts the draft board, used by the Open Board button (see DraftSite.cls). Leave blank if the org has only one live Experience site; it is then found automatically. See GHL-45.</description>
+    <externalId>false</externalId>
+    <inlineHelpText
+  >Only needed if this org has more than one live Experience site. Enter the site's name exactly as it appears in Setup &gt; All Sites.</inlineHelpText>
+    <label>Draft Site Name</label>
+    <length>255</length>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

@@ -26,6 +26,7 @@ import syncNFLTeams from "@salesforce/apex/MFLManageByeWeeks.manageByeWeeks";
 import syncNFLPlayers from "@salesforce/apex/MFLManagePlayers.managePlayers";
 import syncMFLFranchises from "@salesforce/apex/MFLManageOwners.manageOwners";
 import resetDraft from "@salesforce/apex/LeagueSetup.resetDraft";
+import getDraftBoardUrl from "@salesforce/apex/DraftSite.getDraftBoardUrl";
 
 const flushPromises = () => Promise.resolve().then(() => Promise.resolve());
 
@@ -67,21 +68,47 @@ describe("c-manage-records", () => {
     expect(element.shadowRoot.querySelector("lightning-spinner")).toBeNull();
   });
 
-  it("navigates to the draft board url when Open Board is clicked", () => {
+  it("navigates to this org's draft site when Open Board is clicked", async () => {
     const element = createManageRecords();
     document.body.appendChild(element);
+    getDraftBoardUrl.emit("https://example.my.site.com/draft");
+    await flushPromises();
 
     findButtonByLabel(element, "Open Board").click();
 
     expect(mockNavigate).toHaveBeenCalledWith(
       {
         type: "standard__webPage",
-        attributes: {
-          url: "https://goldenhelmetleague-dev-ed.develop.my.site.com/draft",
-        },
+        attributes: { url: "https://example.my.site.com/draft" },
       },
       false
     );
+  });
+
+  it("shows the reason in an error toast when the org has no draft site", async () => {
+    const element = createManageRecords();
+    document.body.appendChild(element);
+    getDraftBoardUrl.error({ message: "No live Experience site" });
+    await flushPromises();
+
+    findButtonByLabel(element, "Open Board").click();
+
+    expect(mockNavigate).not.toHaveBeenCalled();
+    const toastEvent = dispatchEventSpy.mock.calls.find(
+      (call) => call[0].type === "lightning__showtoast"
+    )[0];
+    expect(toastEvent.detail.variant).toBe("error");
+    expect(toastEvent.detail.message).toBe("No live Experience site");
+  });
+
+  it("shows a loading message if Open Board is clicked before the site URL arrives", () => {
+    const element = createManageRecords();
+    document.body.appendChild(element);
+
+    findButtonByLabel(element, "Open Board").click();
+
+    expect(mockNavigate).not.toHaveBeenCalled();
+    expect(toastVariant()).toBe("error");
   });
 
   it.each([
