@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:ManageGuestUser, ApexClass:MFLRetrieveData')
 public class ManageGuestUserTest {
   private class AuthCalloutMock implements HttpCalloutMock {
     public HttpResponse respond(HttpRequest req) {

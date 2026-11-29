@@ -1,4 +1,4 @@
-@IsTest
+@IsTest(testFor='ApexClass:HttpFormBuilder')
 public class HttpFormBuilderTest {
   @IsTest
   static void getContentType_Success() {

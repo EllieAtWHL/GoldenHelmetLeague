@@ -72,3 +72,26 @@ See the ApexDoc on `AuraExceptionHelper.cls` for the three overloads
 This applies to every `@AuraEnabled` method across the codebase, not just
 the classes it's already been applied to — if you're adding a new one and
 it needs to throw a client-facing error, use the helper from the start.
+
+## Apex: test classes must declare what they cover
+
+Deploys use the `RunRelevantTests` test level (GHL-46), which only runs
+tests relevant to the deployed metadata. So every Apex test class is
+annotated at **class level** (on a method it's a compile error) with the
+production classes it covers:
+
+```apex
+@IsTest(testFor='ApexClass:ManageDraft, ApexClass:LeagueSetup')
+public class ManageDraftTest {
+```
+
+List the class under test **plus the classes it calls directly** (and
+`TestDataFactory` if the test uses it), so changing a dependency reruns
+the tests of everything built on it. Leave `AuraExceptionHelper` out: its
+test is `@IsTest(critical=true)` and runs on every deploy anyway. Reserve
+`critical=true` for tests like that one that guard behaviour outside the
+deploy payload (it characterizes Nebula Logger).
+
+Both annotations need the test class's `apiVersion` to be 66.0 or later.
+When adding a new production class, also add it to the `testFor` of the
+tests for any class that calls it.
